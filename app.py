@@ -25,7 +25,7 @@ REF_YEAR = 2026
 RANDOM_STATE = 42
 
 NUM = ["age", "kilometers", "km_per_year"]
-LOW_CAT = ["transmission", "fuel_type", "body_type", "exterior_color", "payment_options", "source"]
+LOW_CAT = ["transmission", "fuel_type", "body_type"]  # color, payment option and website removed (Section 5.2)
 HIGH_CAT = ["make", "make_model"]
 FEATURES = NUM + LOW_CAT + HIGH_CAT
 
@@ -35,7 +35,7 @@ XGB_PARAMS = dict(n_estimators=500, learning_rate=0.03, max_depth=8, min_child_w
                   subsample=0.8, colsample_bytree=1.0)
 
 # Typical error from the notebook's test set (Section 7)
-TEST_MAPE = 13.7
+TEST_MAPE = 13.5
 
 
 def load_and_clean():
@@ -109,7 +109,6 @@ def estimate(make, model_name, year, kilometers, transmission, fuel_type, body_t
     car = pd.DataFrame([{
         "age": age, "kilometers": kilometers, "km_per_year": kilometers / max(age, 1),
         "transmission": transmission, "fuel_type": fuel_type, "body_type": body_type,
-        "exterior_color": "Unknown", "payment_options": "Not specified", "source": "dubizzle",
         "make": make, "make_model": f"{make} {model_name}",
     }])[FEATURES]
     price = float(model.predict(car)[0])

@@ -34,28 +34,38 @@ It is a **supervised regression** problem.
 
 New features: `age`, `km_per_year`, `make_model`.
 
+**Feature selection:** permutation importance on the training data showed that `exterior_color`, `payment_options`
+and `source` (the listing website) have almost no effect, and removing them leaves the CV error unchanged
+(XGBoost CV MAE 180,731 → 180,420 EGP), so they were removed.
+
+**Final features (8):** `age`, `kilometers`, `km_per_year`, `transmission`, `fuel_type`, `body_type`, `make`, `make_model`.
+Numbers are scaled with `StandardScaler`, small categories one-hot encoded, brand and model target-encoded,
+all inside one scikit-learn `Pipeline` to avoid data leakage.
+
 ## Models
 8 algorithms compared with **5-fold cross-validation**:
 
 | Model | CV R² | CV MAE (EGP) |
 |---|---|---|
-| Random Forest | 0.895 | 171,720 |
-| XGBoost | 0.891 | 180,730 |
-| LightGBM | 0.891 | 187,079 |
-| Hist Gradient Boosting | 0.887 | 189,752 |
-| Decision Tree | 0.862 | 208,908 |
-| KNN | 0.812 | 256,016 |
-| Ridge | 0.749 | 291,965 |
-| Linear Regression | 0.749 | 292,013 |
+| Random Forest | 0.894 | 170,507 |
+| XGBoost | 0.890 | 180,420 |
+| LightGBM | 0.891 | 185,624 |
+| Hist Gradient Boosting | 0.888 | 188,733 |
+| Decision Tree | 0.863 | 207,896 |
+| KNN | 0.855 | 217,856 |
+| Ridge | 0.745 | 293,408 |
+| Linear Regression | 0.745 | 293,447 |
 
 The top two different families (Random Forest = bagging, XGBoost = boosting) were tuned with
-`RandomizedSearchCV`, and their **average (ensemble)** gave the best result.
+`RandomizedSearchCV`, and their **average (ensemble, `VotingRegressor` with equal weights)** gave the best result.
+
+**Final model:** an ensemble of a tuned Random Forest and a tuned XGBoost.
 
 ## Results (held-out 20% test set)
 | Metric | Value |
 |---|---|
 | R² | **0.91** (0.96 on log-price) |
-| Average error (MAPE) | **13.7%** |
+| Average error (MAPE) | **13.5%** |
 | Median error | ~50,000 EGP |
 | Predictions within ±20% of the real price | **81%** |
 
