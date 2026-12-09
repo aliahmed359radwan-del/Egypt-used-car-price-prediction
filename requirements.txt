@@ -1,0 +1,6 @@
+pandas
+numpy
+scikit-learn>=1.4
+xgboost
+joblib
+gradio>=4.0
