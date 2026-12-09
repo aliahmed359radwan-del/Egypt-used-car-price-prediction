@@ -36,7 +36,7 @@ New features: `age`, `km_per_year`, `make_model`.
 
 **Feature selection:** permutation importance on the training data showed that `exterior_color`, `payment_options`
 and `source` (the listing website) have almost no effect, and removing them leaves the CV error unchanged
-(XGBoost CV MAE 180,731 → 180,420 EGP), so they were removed.
+(XGBoost CV MAE 180,730 → 180,420 EGP), so they were removed.
 
 **Final features (8):** `age`, `kilometers`, `km_per_year`, `transmission`, `fuel_type`, `body_type`, `make`, `make_model`.
 Numbers are scaled with `StandardScaler`, small categories one-hot encoded, brand and model target-encoded,
